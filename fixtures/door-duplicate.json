@@ -1,0 +1,233 @@
+[
+  {
+    "action": "stage-host-rooms",
+    "data": {
+      "feed": "river-feed",
+      "rows": [
+        {
+          "id": "riverside-court",
+          "door": "riverside-11",
+          "zone": "canal",
+          "beds": 3,
+          "access": "stairs",
+          "routes": {
+            "weaving": 9,
+            "letterpress": 13
+          },
+          "quiet": true,
+          "checkin_first": 17,
+          "checkin_last": 21,
+          "reported_at": 1796672800
+        },
+        {
+          "id": "riverside-late",
+          "door": "riverside-11",
+          "zone": "canal",
+          "beds": 2,
+          "access": "unverified",
+          "routes": {
+            "weaving": 9,
+            "letterpress": 13
+          },
+          "quiet": true,
+          "checkin_first": 17,
+          "checkin_last": 21,
+          "reported_at": 1796672800
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2
+    }
+  },
+  {
+    "action": "publish-host-catchment",
+    "data": {
+      "feed": "river-feed",
+      "expected_version": 0,
+      "reason": "发布河岸院两份来源记录"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "inspect-host-doors",
+    "data": {
+      "known_at": 1796680000,
+      "start_at": 1796680600
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "tonight-step-free",
+      "known_at": 1796680000,
+      "start_at": 1796680600,
+      "end_at": 1797026200,
+      "party": 2,
+      "step_free": true,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "maximum_minutes": 18,
+      "arrival_hour": 19,
+      "quiet_required": true,
+      "preferred_zone": "canal"
+    },
+    "expect": {
+      "status": "no_match",
+      "omissions": {
+        "riverside-court": "step_free_unconfirmed"
+      }
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "tonight-step-free",
+      "known_at": 1796680000,
+      "start_at": 1796680600,
+      "end_at": 1797026200,
+      "party": 2,
+      "step_free": true,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "maximum_minutes": 18,
+      "arrival_hour": 19,
+      "quiet_required": true,
+      "preferred_zone": "canal"
+    },
+    "expect": {
+      "status": "no_match",
+      "plan_id": "tonight-step-free"
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "tonight-stairs",
+      "known_at": 1796680005,
+      "start_at": 1796680600,
+      "end_at": 1797026200,
+      "party": 2,
+      "step_free": false,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "maximum_minutes": 18,
+      "arrival_hour": 19,
+      "quiet_required": true,
+      "preferred_zone": "canal"
+    },
+    "expect": {
+      "status": "recommendations"
+    }
+  },
+  {
+    "action": "open-residency-arrival",
+    "data": {
+      "plan_id": "tonight-stairs",
+      "option_id": "riverside-court",
+      "handoff": "riverside-review",
+      "actor": "op-lin",
+      "at": 1796680010
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "review-residency-arrival",
+    "data": {
+      "handoff": "riverside-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680020,
+      "note": "河岸院今晚只留一份占用"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "stage-host-rooms",
+    "data": {
+      "feed": "river-late-feed",
+      "rows": [
+        {
+          "id": "riverside-late",
+          "door": "riverside-11",
+          "zone": "canal",
+          "beds": 2,
+          "access": "unverified",
+          "routes": {
+            "weaving": 9,
+            "letterpress": 13
+          },
+          "quiet": true,
+          "checkin_first": 17,
+          "checkin_last": 21,
+          "reported_at": 1796672800
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "publish-host-catchment",
+    "data": {
+      "feed": "river-late-feed",
+      "expected_version": 1,
+      "reason": "换用晚到记录重新核对河岸院"
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "recall-residency-hosts",
+    "data": {
+      "plan_id": "next-directory",
+      "known_at": 1796680030,
+      "start_at": 1796680600,
+      "end_at": 1797026200,
+      "party": 2,
+      "step_free": false,
+      "studios": [
+        "weaving",
+        "letterpress"
+      ],
+      "maximum_minutes": 18,
+      "arrival_hour": 19,
+      "quiet_required": true,
+      "preferred_zone": "canal"
+    },
+    "expect": {
+      "status": "no_match",
+      "omissions": {
+        "riverside-late": "host_room_committed"
+      }
+    }
+  },
+  {
+    "action": "inspect-proposal",
+    "data": {
+      "plan_id": "tonight-stairs"
+    },
+    "expect": {
+      "version": 1,
+      "feed": "river-feed",
+      "live_version": 2
+    }
+  }
+]

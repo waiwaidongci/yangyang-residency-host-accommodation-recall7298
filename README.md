@@ -49,7 +49,7 @@ service/             业务服务包
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
     workflow.py        Bind the online feed, facts, planning and review operations.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
+fixtures/            演示步骤及可复用业务示例输入（door-duplicate.json 复演同门牌重复目录）
 docs/                API、运维与业务操作步骤
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
